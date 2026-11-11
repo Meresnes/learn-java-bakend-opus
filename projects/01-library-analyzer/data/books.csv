@@ -1,0 +1,8 @@
+# Каталог книг библиотеки
+id;title;author;genre;year
+b1;Clean Code;Robert Martin;PROGRAMMING;2008
+b2;Effective Java;Joshua Bloch;PROGRAMMING;2018
+b3;Dune;Frank Herbert;FICTION;1965
+b4;Sapiens;Yuval Harari;SCIENCE;2011
+b5;Children of Dune;Frank Herbert;FICTION;1976
+b6;SPQR;Mary Beard;HISTORY;2015
