@@ -1,7 +1,10 @@
 package course.ch01.classes;
 
+import com.sun.jdi.Value;
+
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -28,7 +31,14 @@ public class BankAccount {
     // ════════════════════════════════════════════════════════════════
     public BankAccount(String owner) {
         // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 1 ещё не сделан");
+        if (owner == null || owner.isBlank()) {
+
+           throw new IllegalArgumentException("Owner is empty!!");
+        }
+
+        this.owner = owner.strip();
+        id = "ACC-" + BankAccount.SEQUENCE.getAndIncrement();
+        balanceCents = 0;
     }
 
     // ════════════════════════════════════════════════════════════════
@@ -36,7 +46,16 @@ public class BankAccount {
     // ════════════════════════════════════════════════════════════════
     public void deposit(long amountCents) {
         // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 2 ещё не сделан");
+        if (amountCents <= 0) {
+            throw new IllegalArgumentException("Неверная сумма платежа");
+        }
+
+        try {
+            balanceCents += amountCents;
+            transactions.add(amountCents);
+        } catch (Exception e) {
+            throw e;
+        }
     }
 
     // ════════════════════════════════════════════════════════════════
@@ -44,7 +63,23 @@ public class BankAccount {
     // ════════════════════════════════════════════════════════════════
     public void withdraw(long amountCents) {
         // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 3 ещё не сделан");
+        if (amountCents <= 0) {
+            throw new IllegalArgumentException("Неверная сумма снятия");
+        }
+
+        if (amountCents > balanceCents) {
+            throw new IllegalStateException("Insufficient funds");
+        }
+
+        try {
+            balanceCents -= amountCents;
+
+            transactions.add(-amountCents);
+
+        } catch (Exception e) {
+            throw e;
+        }
+
     }
 
     // ════════════════════════════════════════════════════════════════
@@ -52,22 +87,34 @@ public class BankAccount {
     // ════════════════════════════════════════════════════════════════
     public void transferTo(BankAccount target, long amountCents) {
         // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 4 ещё не сделан");
+        if (amountCents <= 0 || target == null || target == this){
+            throw new IllegalArgumentException("Не корректная сумма");
+        }
+
+        this.withdraw(amountCents);
+        target.deposit(amountCents);
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 5. getTransactions — ИСПРАВЬ БАГ: историю счёта можно изменить снаружи.
     // ════════════════════════════════════════════════════════════════
     public List<Long> getTransactions() {
-        return transactions;
+        return Collections.unmodifiableList(transactions);
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 6 ★. withInitialDeposit — фабричный метод: счёт с начальным взносом.
     // ════════════════════════════════════════════════════════════════
     public static BankAccount withInitialDeposit(String owner, long initialCents) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 6 ещё не сделан");
+
+        if (owner == null) {
+            throw new IllegalArgumentException("Нет овнера");
+        }
+
+        BankAccount ba = new BankAccount(owner);
+        ba.deposit(initialCents);
+
+        return ba;
     }
 
     // ════════════════════════════════════════════════════════════════
@@ -75,7 +122,15 @@ public class BankAccount {
     // ════════════════════════════════════════════════════════════════
     public static long totalBalance(Collection<BankAccount> accounts) {
         // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 6 ещё не сделан");
+        long summ = 0;
+
+        for (BankAccount acc: accounts) {
+            if (acc != null) {
+                summ += acc.balanceCents;
+            }
+        }
+
+        return summ;
     }
 
     public String getId() {
