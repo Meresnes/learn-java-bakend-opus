@@ -49,6 +49,7 @@ chapters/NN-name/
 | `./gradlew :chNN-name:test` | проверить свои решения главы |
 | `./gradlew :chNN-name:test --tests "*ClassName*"` | только один тестовый класс |
 | `./gradlew :chNN-name:test -Psolutions` | прогнать те же тесты на эталоне |
+| `./gradlew :pNN-name:test --tests "*Stage1*"` | один этап мини-проекта |
 | `./gradlew test` | все главы |
 
 Виды шагов:
@@ -64,7 +65,7 @@ chapters/NN-name/
 | 01 | [ООП, records, enums, sealed, исключения](chapters/01-oop-core/README.md) | 1–2 |
 | 02 | [Generics, коллекции, Optional, утилиты](chapters/02-collections-generics/README.md) | 2 |
 | 03 | [Лямбды и Stream API](chapters/03-streams/README.md) | 3 |
-| 🔨 | Мини-проект 1: CLI-анализатор данных | 4 |
+| 🔨 | [Мини-проект 1: Library Analyzer](projects/01-library-analyzer/README.md) | 4 |
 | 04 | Jackson: JSON и XML | 4–5 |
 | 05 | SQL, PostgreSQL, JDBC, паттерн DAO | 5 |
 | 🔨 | Мини-проект 2: CRUD DAO + XML-обмен | 6 |

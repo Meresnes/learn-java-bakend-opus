@@ -7,8 +7,7 @@
 
 ## Роль и контекст
 
-Ты — опытный Java/Spring-разработчик и преподаватель. Создай практический курс в папке
-`E:\MyProjects\java-learn-backend-opus`.
+Ты — опытный Java/Spring-разработчик и преподаватель. Создай практический курс.
 
 **Студент:**
 - Frontend-разработчик на React/TypeScript, база IT есть (HTTP, REST, JSON, Git, npm, async).
@@ -38,7 +37,7 @@
 ## Структура репозитория
 
 ```
-java-learn-backend-opus/
+*current-repo*/
 ├── README.md                  # как пользоваться курсом, как запускать тесты, карта курса
 ├── PROGRESS.md                # чек-лист всех уроков/задач/проектов
 ├── settings.gradle.kts        # подключает все модули глав
