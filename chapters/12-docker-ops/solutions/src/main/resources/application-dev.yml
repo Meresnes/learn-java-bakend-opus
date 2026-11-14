@@ -1,0 +1,16 @@
+# Профиль dev: запуск на машине разработчика (эталон). База — из docker compose в корне курса.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/course?currentSchema=ch12
+    username: course
+    password: course
+  flyway:
+    schemas: ch12
+
+app:
+  jwt-secret: dev-only-secret-dev-only-secret-0001
+  storage-dir: build/exports
+
+logging:
+  level:
+    course.ch12: debug

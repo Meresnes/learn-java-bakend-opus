@@ -1,0 +1,38 @@
+# Общие настройки для всех профилей (эталон).
+spring:
+  application:
+    name: library-status
+  profiles:
+    # Профиль, если никакой не выбран явно: локальная разработка.
+    default: dev
+
+app:
+  name: Library
+  max-loans-per-user: 5
+
+logging:
+  pattern:
+    # Номер запроса из MDC в каждой строке лога (урок 1, шаг 3).
+    correlation: "[%X{requestId:-}] "
+  level:
+    course.ch12: info
+
+# Урок 2, шаг 1
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: ${app.name}
+    description: Library status service

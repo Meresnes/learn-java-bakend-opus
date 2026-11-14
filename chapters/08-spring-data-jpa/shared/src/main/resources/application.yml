@@ -1,0 +1,29 @@
+# Готовые настройки главы 08.
+spring:
+  application:
+    name: library-jpa
+
+  datasource:
+    # currentSchema=ch08: все таблицы главы лежат в отдельной схеме ch08 учебной базы.
+    url: jdbc:postgresql://localhost:5432/course?currentSchema=ch08
+    username: course
+    password: course
+
+  flyway:
+    # Flyway сам создаст схему ch08 и будет хранить в ней историю миграций.
+    schemas: ch08
+    locations: classpath:db/migration
+
+  jpa:
+    hibernate:
+      # Hibernate НЕ создаёт и не меняет таблицы, а только проверяет, что сущности совпадают со схемой.
+      # Схемой управляет Flyway.
+      ddl-auto: validate
+    # Соединение с базой не держится открытым до конца HTTP-запроса (см. урок 3).
+    open-in-view: false
+
+logging:
+  level:
+    # Раскомментируй, чтобы видеть в консоли все SQL-запросы, которые отправляет Hibernate.
+    # org.hibernate.SQL: debug
+    root: warn

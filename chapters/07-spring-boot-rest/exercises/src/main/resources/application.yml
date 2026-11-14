@@ -1,0 +1,7 @@
+# Настройки приложения. Spring Boot читает этот файл при старте.
+spring:
+  application:
+    name: library
+
+# УРОК 1, ШАГ 4. Ниже добавь свои настройки библиотеки.
+# Теория и задания: chapters/07-spring-boot-rest/theory/01-spring-boot.md

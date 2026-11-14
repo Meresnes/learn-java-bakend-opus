@@ -1,0 +1,42 @@
+# Готовые настройки мини-проекта 3. Этот файл менять не нужно.
+spring:
+  application:
+    name: catalog-api
+
+  datasource:
+    # Все таблицы проекта лежат в отдельной схеме p03 учебной базы.
+    url: jdbc:postgresql://localhost:5432/course?currentSchema=p03
+    username: course
+    password: course
+
+  flyway:
+    schemas: p03
+    # db/migration — твои миграции; db/demo — демо-данные, которые Flyway подливает после каждого запуска
+    # (файл afterMigrate.sql). Повторный запуск не создаёт дубликатов.
+    locations: classpath:db/migration,classpath:db/demo
+
+  jpa:
+    hibernate:
+      # Схемой управляет Flyway, Hibernate только сверяет с ней сущности.
+      ddl-auto: validate
+    open-in-view: false
+
+  data:
+    web:
+      pageable:
+        # Клиент не сможет запросить страницу больше, чем на 100 записей.
+        max-page-size: 100
+
+  mvc:
+    problemdetails:
+      enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    root: warn
+    # Раскомментируй, чтобы видеть SQL-запросы Hibernate.
+    # org.hibernate.SQL: debug

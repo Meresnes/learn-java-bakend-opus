@@ -1,0 +1,11 @@
+# Готовые настройки главы 10. Базу для тестов урока 4 поднимает Testcontainers,
+# адрес и пароль он передаёт в Spring сам (@ServiceConnection), поэтому здесь их нет.
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+logging:
+  level:
+    root: warn

@@ -1,0 +1,30 @@
+package project03.exchange;
+
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+/** Обмен каталогом в XML. */
+@RestController
+@RequestMapping("/api/catalog")
+public class CatalogExchangeController {
+
+    private final CatalogExchangeService service;
+
+    public CatalogExchangeController(CatalogExchangeService service) {
+        this.service = service;
+    }
+
+    @GetMapping(value = "/export", produces = MediaType.APPLICATION_XML_VALUE)
+    public CatalogXml export() {
+        return service.exportCatalog();
+    }
+
+    @PostMapping(value = "/import", consumes = MediaType.APPLICATION_XML_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ImportResult importCatalog(@RequestBody CatalogXml catalog) {
+        return service.importCatalog(catalog);
+    }
+}

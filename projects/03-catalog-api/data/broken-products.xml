@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog>
+  <product sku="AU-4001">
+    <name>Acme Buds Pro</name>
+    <brand>Acme</brand>
+    <category>AUDIO</category>
+    <priceCents>1490000</priceCents>
+    <stock>10</stock>
+  </product>
+  <product sku="au-1">
+    <name>Bad SKU</name>
+    <brand>Acme</brand>
+    <category>AUDIO</category>
+    <priceCents>100</priceCents>
+    <stock>1</stock>
+  </product>
+  <product sku="TV-0001">
+    <name>Unknown brand and category</name>
+    <brand>Hooli</brand>
+    <category>TV</category>
+    <priceCents>-5</priceCents>
+    <stock>1</stock>
+  </product>
+</catalog>

@@ -1,0 +1,54 @@
+# Library Hub целиком: база, бэкенд, фронтенд (эталон, этап 8).
+# Из папки projects/04-library-hub:
+#   ./gradlew :p04-library-hub:bootJar -Psolutions
+#   docker compose -f solutions/compose.yaml --env-file solutions/.env up --build -d
+# Затем http://localhost:8080 (вход: admin и пароль из ADMIN_PASSWORD).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: hub
+      POSTGRES_USER: hub
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-hub}
+    volumes:
+      - hub-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hub -d hub"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ..
+      dockerfile: solutions/Dockerfile
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/hub
+      DB_USER: hub
+      DB_PASSWORD: ${DB_PASSWORD:-hub}
+      DB_SCHEMA: public
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (Base64, at least 32 bytes)}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD (at least 8 characters)}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health/readiness || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  hub-data:

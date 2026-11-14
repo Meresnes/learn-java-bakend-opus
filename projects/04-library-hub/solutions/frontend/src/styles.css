@@ -1,0 +1,20 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1d1d1f;
+  background: #fafafa;
+}
+body { margin: 0; }
+.page { max-width: 960px; margin: 0 auto; padding: 16px; }
+.header { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid #ddd; margin-bottom: 16px; }
+.header nav { display: flex; gap: 12px; flex: 1; }
+.header nav a { color: #555; text-decoration: none; }
+.header nav a.active { color: #000; font-weight: 600; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.muted { color: #777; font-size: 0.9em; }
+.error { color: #b00020; }
+.ok { color: #1b7f3a; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e5e5; }
+input, select, button, textarea { font: inherit; padding: 4px 8px; }
+section { margin-bottom: 24px; }
+.card { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 16px; }

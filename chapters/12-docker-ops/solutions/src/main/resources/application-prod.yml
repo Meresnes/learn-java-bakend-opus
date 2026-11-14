@@ -1,0 +1,16 @@
+# Профиль prod: запуск в контейнере (эталон). Всё, что отличается между окружениями,
+# и все секреты приходят из переменных окружения. Значений по умолчанию для секретов нет:
+# если переменную забыли передать, приложение не стартует.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+app:
+  jwt-secret: ${JWT_SECRET}
+  storage-dir: ${STORAGE_DIR:/app/exports}
+
+logging:
+  level:
+    root: info

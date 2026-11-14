@@ -66,21 +66,29 @@ chapters/NN-name/
 | 02 | [Generics, коллекции, Optional, утилиты](chapters/02-collections-generics/README.md) | 2 |
 | 03 | [Лямбды и Stream API](chapters/03-streams/README.md) | 3 |
 | 🔨 | [Мини-проект 1: Library Analyzer](projects/01-library-analyzer/README.md) | 4 |
-| 04 | Jackson: JSON и XML | 4–5 |
-| 05 | SQL, PostgreSQL, JDBC, паттерн DAO | 5 |
-| 🔨 | Мини-проект 2: CRUD DAO + XML-обмен | 6 |
-| 06 | Spring Core: IoC, DI, бины | 6–7 |
-| 07 | Spring Boot и REST API | 7 |
-| 08 | Spring Data JPA, Hibernate, Flyway | 8 |
-| 09 | Архитектура и паттерны | 9 |
-| 🔨 | Мини-проект 3: REST API «Каталог» | 9–10 |
-| 10 | Тестирование | 10 |
-| 11 | Spring Security + JWT | 11 |
-| 12 | Docker и эксплуатация | 11 |
-| 13 | Интеграция с React | 12 |
-| 🏁 | Итоговый проект «Library Hub» | 12+ |
+| 04 | [Jackson: JSON и XML](chapters/04-jackson-json-xml/README.md) | 4–5 |
+| 05 | [SQL, PostgreSQL, JDBC, паттерн DAO](chapters/05-sql-jdbc/README.md) | 5 |
+| 🔨 | [Мини-проект 2: Catalog Exchange](projects/02-catalog-exchange/README.md) | 6 |
+| 06 | [Spring Core: IoC, DI, бины](chapters/06-spring-core/README.md) | 6–7 |
+| 07 | [Spring Boot и REST API](chapters/07-spring-boot-rest/README.md) | 7 |
+| 08 | [Spring Data JPA, Hibernate, Flyway](chapters/08-spring-data-jpa/README.md) | 8 |
+| 09 | [Архитектура и паттерны](chapters/09-architecture/README.md) | 9 |
+| 🔨 | [Мини-проект 3: Catalog API](projects/03-catalog-api/README.md) | 9–10 |
+| 10 | [Тестирование: JUnit, Mockito, срезы, Testcontainers](chapters/10-testing/README.md) | 10 |
+| 11 | [Spring Security и JWT](chapters/11-security-jwt/README.md) | 11 |
+| 12 | [Docker и эксплуатация](chapters/12-docker-ops/README.md) | 11 |
+| 13 | [Интеграция с React](chapters/13-react-integration/README.md) | 12 |
+| 🏁 | [Итоговый проект «Library Hub»](projects/04-library-hub/README.md) | 12+ |
 
-Главы появляются по мере генерации курса. Полное техзадание курса — в [COURSE_PROMPT.md](COURSE_PROMPT.md).
+Полное техзадание курса — в [COURSE_PROMPT.md](COURSE_PROMPT.md).
+
+## Что нужно установить
+
+| Что | С какой главы | Зачем |
+|---|---|---|
+| JDK 21, IntelliJ IDEA | 00 | весь курс |
+| Docker Desktop | 05 | PostgreSQL; с главы 10 тесты сами поднимают контейнеры (Testcontainers), в главе 12 собираются образы |
+| Node.js 20+ | 13 | фронтенд на React и тесты Vitest |
 
 ## База данных
 
@@ -88,7 +96,15 @@ chapters/NN-name/
 ```bash
 docker compose up -d
 ```
-Подключение: `jdbc:postgresql://localhost:5432/course`, логин и пароль `course` / `course`.
+Подключение: `jdbc:postgresql://localhost:5432/course`, логин и пароль `course` / `course`. Каждая глава и проект держат таблицы в своей схеме (`ch05`, `p02`, `ch08`, `p03`, `hub`...).
+
+Главы 10, 12 и итоговый проект этой базой в тестах не пользуются: Testcontainers поднимает для тестов отдельный PostgreSQL.
+
+## Особые главы
+
+- **Глава 10** проверяет не твой код, а твои тесты: они должны проходить на правильном коде и падать на «мутантах» — копиях классов с намеренными ошибками.
+- **Глава 13** состоит из двух частей: бэкенд проверяется Gradle, фронтенд — `npm test` в папке `chapters/13-react-integration/frontend`.
+- **Итоговый проект** дан не заготовками, а контрактом: [SPEC.md](projects/04-library-hub/SPEC.md), [этапы](projects/04-library-hub/MILESTONES.md) и приёмочные тесты.
 
 ## Совет
 

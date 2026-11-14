@@ -1,0 +1,13 @@
+# Готовые настройки главы 11.
+app:
+  jwt:
+    # Секрет подписи токенов в Base64. В реальном проекте он приходит из переменной окружения (глава 12)
+    # и не лежит в репозитории.
+    secret: c2VjcmV0LWtleS1mb3ItdGhlLWNvdXJzZS1jaGFwdGVyLTExLWp3dA==
+    ttl: 1h
+
+logging:
+  level:
+    root: warn
+    # Раскомментируй, чтобы видеть, через какие фильтры проходит каждый запрос.
+    # org.springframework.security: trace

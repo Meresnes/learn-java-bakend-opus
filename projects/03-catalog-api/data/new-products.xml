@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog>
+  <product sku="AU-4001">
+    <name>Acme Buds Pro</name>
+    <description>Earbuds with noise cancelling</description>
+    <brand>Acme</brand>
+    <category>AUDIO</category>
+    <priceCents>1490000</priceCents>
+    <stock>10</stock>
+  </product>
+  <product sku="PH-2001">
+    <name>Globex One</name>
+    <description>Flagship phone</description>
+    <brand>Globex</brand>
+    <category>PHONES</category>
+    <priceCents>4990000</priceCents>
+    <stock>7</stock>
+  </product>
+</catalog>

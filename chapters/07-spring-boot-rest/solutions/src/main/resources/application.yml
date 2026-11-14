@@ -1,0 +1,10 @@
+# Настройки приложения. Spring Boot читает этот файл при старте.
+spring:
+  application:
+    name: library
+
+# ЭТАЛОН к уроку 1, шаг 4. Свои настройки приложения.
+library:
+  name: City Library
+  loan-days: 21
+  max-books: 3

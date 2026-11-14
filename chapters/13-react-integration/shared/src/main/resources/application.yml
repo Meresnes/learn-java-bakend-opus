@@ -1,0 +1,10 @@
+# Готовые настройки главы 13.
+app:
+  jwt:
+    secret: c2VjcmV0LWtleS1mb3ItdGhlLWNvdXJzZS1jaGFwdGVyLTEzLXJlYWN0
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+logging:
+  level:
+    root: warn
