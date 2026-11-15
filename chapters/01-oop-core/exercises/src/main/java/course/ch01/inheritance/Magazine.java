@@ -12,6 +12,6 @@ public class Magazine extends LibraryItem {
     @Override
     public int loanDays() {
         // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 1 ещё не сделан");
+        return 7;
     }
 }
