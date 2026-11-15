@@ -1,7 +1,5 @@
 package course.ch00;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -22,12 +20,7 @@ public class Warmup {
     // ════════════════════════════════════════════════════════════════
     public static String greet(String name) {
         // твой код здесь ↓
-
-        if (name != null && !name.isBlank()) {
-            return "Hello, " + name.strip() + "!";
-        }
-
-        return "Hello, stranger!";
+        throw new UnsupportedOperationException("ШАГ 1 ещё не сделан");
     }
 
     // ════════════════════════════════════════════════════════════════
@@ -36,14 +29,7 @@ public class Warmup {
     // ════════════════════════════════════════════════════════════════
     public static int sumEven(int[] numbers) {
         // твой код здесь ↓
-        int summ = 0;
-
-        for(int i : numbers) {
-            if (i % 2 == 0) {
-                summ += i;
-            }
-        }
-        return summ;
+        throw new UnsupportedOperationException("ШАГ 2 ещё не сделан");
     }
 
     // ════════════════════════════════════════════════════════════════
@@ -55,7 +41,7 @@ public class Warmup {
         if (numbers.isEmpty()) {
             return 0;
         }
-        float sum = 0;
+        int sum = 0;
         for (int n : numbers) {
             sum += n;
         }
@@ -68,10 +54,7 @@ public class Warmup {
     //   Перепиши тело метода.
     // ════════════════════════════════════════════════════════════════
     public static boolean sameLogin(String a, String b) {
-        if (a == null || b == null) {
-            return false;
-        }
-        return a.equalsIgnoreCase(b);
+        return a == b;
     }
 
     // ════════════════════════════════════════════════════════════════
@@ -79,27 +62,8 @@ public class Warmup {
     //   fizzBuzz(5) → ["1", "2", "Fizz", "4", "Buzz"]
     // ════════════════════════════════════════════════════════════════
     public static List<String> fizzBuzz(int n) {
-        List<String> result = new ArrayList<String>();
-
-        String all = "FizzBuzz";
-        String three = "Fizz";
-        String five = "Buzz";
-
-        for (int i = 1; i <= n; i++) {
-            String valueString = String.valueOf(i);
-
-            if (i % 5 == 0 && i % 3 == 0 ){
-                result.add(all);
-            } else if (i % 3 == 0) {
-                result.add(three);
-            } else if (i % 5 == 0) {
-                result.add(five);
-            } else {
-              result.add(valueString);
-            }
-        }
-
-        return result;
+        // твой код здесь ↓
+        throw new UnsupportedOperationException("ШАГ 5 ещё не сделан");
     }
 
     // ════════════════════════════════════════════════════════════════
@@ -109,17 +73,7 @@ public class Warmup {
     // ════════════════════════════════════════════════════════════════
     public static boolean isPalindrome(String text) {
         // твой код здесь ↓
-        StringBuilder reversedText = new StringBuilder();
-        StringBuilder commonText = new StringBuilder();
-
-        for (char i : text.trim().toCharArray()) {
-            if (Character.isLetterOrDigit(i)) {
-                reversedText.append(Character.toLowerCase(i));
-                commonText.append(Character.toLowerCase(i));
-            }
-        }
-
-        return commonText.toString().equalsIgnoreCase(reversedText.reverse().toString());
+        throw new UnsupportedOperationException("ШАГ 6 ещё не сделан");
     }
 
     // ════════════════════════════════════════════════════════════════
@@ -127,16 +81,7 @@ public class Warmup {
     //   "Java, java! JS?" → {"java"=2, "js"=1}
     // ════════════════════════════════════════════════════════════════
     public static Map<String, Integer> wordFrequency(String text) {
-        Map<String, Integer> counterMap = new HashMap<>();
         // твой код здесь ↓
-        String[] wordsArray = text.split("[^\\p{L}\\p{N}]+");
-
-        for (String w : wordsArray) {
-            String word = w.toLowerCase();
-
-            counterMap.put(word, counterMap.containsKey(word) ? counterMap.get(word) + 1 : 1 );
-        }
-
-        return counterMap;
+        throw new UnsupportedOperationException("ШАГ 7 ещё не сделан");
     }
 }
