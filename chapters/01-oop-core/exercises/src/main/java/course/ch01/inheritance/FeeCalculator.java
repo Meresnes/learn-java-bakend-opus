@@ -15,7 +15,14 @@ public class FeeCalculator {
     }
 
     public long totalFee(Map<LibraryItem, LocalDate> loans, LocalDate today) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 6 ещё не сделан");
+       long res = 0;
+
+       for (Map.Entry<LibraryItem,LocalDate> entry: loans.entrySet()) {
+           if (  entry.getKey().isOverdue(entry.getValue(), today)) {
+               res += policy.feeCents(entry.getKey().overdueDays(entry.getValue(), today));
+           }
+       }
+
+       return res;
     }
 }

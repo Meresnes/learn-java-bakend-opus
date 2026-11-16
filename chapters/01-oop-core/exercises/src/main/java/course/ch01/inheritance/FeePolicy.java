@@ -14,8 +14,19 @@ public interface FeePolicy {
     // ШАГ 4. totalFeeCents — default-метод: суммарный штраф по списку просрочек.
     // ════════════════════════════════════════════════════════════════
     default long totalFeeCents(List<Long> overdueDaysList) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 4 ещё не сделан");
+        if (overdueDaysList == null || overdueDaysList.isEmpty()) {
+            return 0;
+        }
+
+        long totalFee = 0;
+
+        for (Long i : overdueDaysList) {
+            if (i > 0) {
+                totalFee += feeCents(i);
+            }
+        }
+
+        return totalFee;
     }
 
     /** Готовая static-фабрика: политика «без штрафов». Лямбда реализует единственный абстрактный метод. */
