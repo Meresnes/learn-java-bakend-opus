@@ -8,39 +8,138 @@
 - Проверка шага: команда в конце шага или зелёная стрелка возле теста в [`EnumsTest.java`](../exercises/src/test/java/course/ch01/enums/EnumsTest.java).
 - Задание говорит, **что** должно получиться. **Как** — решаешь ты. Эталон на крайний случай лежит в [`solutions/.../enums/`](../solutions/src/main/java/course/ch01/enums/).
 
+## Как читать теорию
+
+Теория каждого шага: что это → как пишется → полный пример с выводом → детали и частые ошибки → короткий итог. Примеры — про светофоры, тарифы и фигуры, не про библиотеку. Примеры с `main` можно запускать в Scratch-файле IntelliJ (`File → New → Scratch File → Java`).
+
 ---
 
 ## Шаг 1. enum и switch по нему
 
 ### Теория
 
-В TS набор допустимых значений описывают объединением строк: `type Color = "RED" | "GREEN"`. В Java для этого есть `enum`:
+#### Что такое enum
+
+`enum` (перечисление) — тип с **фиксированным набором значений**. Дни недели, статусы заказа, роли пользователей — всё, где вариантов конечное число и они известны заранее.
 
 ```java
-public enum TaskStatus {
-    TODO, IN_PROGRESS, DONE
+public enum Light {
+    RED, YELLOW, GREEN
 }
-
-TaskStatus s = TaskStatus.TODO;
-s == TaskStatus.DONE              // enum сравнивают через ==, это безопасно
 ```
 
-Enum — полноценный класс, в него можно добавлять методы. Внутри метода `this` — это текущее значение:
+Значения пишут ЗАГЛАВНЫМИ_БУКВАМИ (это константы), через запятую. Обращение — через имя типа:
 
 ```java
-public enum TaskStatus {
-    TODO, IN_PROGRESS, DONE;       // после списка значений — точка с запятой
+public class Main {
+    public static void main(String[] args) {
+        Light light = Light.RED;
 
-    public boolean isOpen() {
-        return switch (this) {
-            case TODO, IN_PROGRESS -> true;
-            case DONE -> false;
-        };                         // default не нужен
+        System.out.println(light);
+        System.out.println(light == Light.RED);
+        System.out.println(light == Light.GREEN);
     }
 }
 ```
 
-Важная деталь: в `switch` по enum **не пишут `default`**. Компилятор сам проверяет, что перечислены все значения. Если позже добавить статус `CANCELLED`, каждый такой `switch` перестанет компилироваться, и ты не забудешь обработать новый случай. С `default` эта защита пропадает.
+Вывод:
+
+```
+RED
+true
+false
+```
+
+В TS для этого пишут объединение строк: `type Light = "RED" | "YELLOW" | "GREEN"`. Разница: в Java `Light` — настоящий тип, и вместо него нельзя передать строку `"RED"` или опечатку `"REDD"` — компилятор не пропустит.
+
+Каждое значение enum существует в программе **в единственном экземпляре**. Поэтому enum, в отличие от других объектов, сравнивают через `==` — это и быстро, и безопасно (не падает на `null`).
+
+#### `switch` по enum
+
+Чтобы выбрать действие в зависимости от значения, используют `switch`. В современной Java (14+) это **выражение**: оно возвращает значение, а ветки записываются через стрелку `->`:
+
+```java
+String action = switch (light) {
+    case RED -> "stop";
+    case YELLOW -> "wait";
+    case GREEN -> "go";
+};                                  // точка с запятой: это конец выражения
+```
+
+Детали записи:
+
+- В `case` пишут имя значения **без** `Light.`.
+- Несколько значений в одной ветке — через запятую: `case RED, YELLOW -> "stop";`.
+- Ветка с несколькими строками кода оформляется блоком, а значение возвращается через `yield`:
+
+```java
+case GREEN -> {
+    System.out.println("go!");
+    yield "go";
+}
+```
+
+- Ветки со стрелкой не «проваливаются» в следующую — `break` не нужен (в отличие от старого `switch` с двоеточиями, как в JS).
+
+#### Почему без `default`
+
+Если `switch` по enum возвращает значение, компилятор проверяет, что перечислены **все** значения. Забыл одно — ошибка компиляции: `the switch expression does not cover all possible input values`.
+
+Это полезная защита. Допустим, позже добавят `FLASHING_YELLOW`. Каждый такой `switch` в программе перестанет компилироваться, и ты увидишь все места, где новое значение нужно обработать. Если же написать `default -> ...`, компилятор будет молчать, и новое значение тихо уйдёт в `default` — возможно, совсем не туда.
+
+Правило: в `switch` по enum **не пиши `default`**, перечисляй значения явно.
+
+#### Методы внутри enum
+
+Enum — полноценный класс. В него можно добавлять методы, и они есть у каждого значения. Внутри метода `this` — текущее значение:
+
+```java
+public enum Light {
+    RED, YELLOW, GREEN;                     // после списка значений — точка с запятой
+
+    public boolean canGo() {
+        return this == GREEN;
+    }
+
+    public Light next() {
+        return switch (this) {
+            case RED -> GREEN;
+            case GREEN -> YELLOW;
+            case YELLOW -> RED;
+        };
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Light light = Light.RED;
+        for (int i = 0; i < 4; i++) {
+            System.out.println(light + " canGo=" + light.canGo());
+            light = light.next();
+        }
+    }
+}
+```
+
+Вывод:
+
+```
+RED canGo=false
+GREEN canGo=true
+YELLOW canGo=false
+RED canGo=false
+```
+
+Если в enum есть что-то кроме списка значений, после последнего значения **обязательна точка с запятой**.
+
+Метод может принимать другое значение того же enum параметром и решать что-то в зависимости от пары «текущее + переданное». Внутри такого метода удобно вкладывать `switch (this)` и проверку параметра, а набор значений сравнивать через `==` и `||`.
+
+#### Коротко
+
+- `enum` — фиксированный набор значений; сравнение через `==`.
+- `switch (x) { case A -> ...; case B, C -> ...; }` — выражение, возвращает значение.
+- В `switch` по enum не пиши `default`: компилятор сам проверит, что учтены все значения.
+- В enum можно добавлять методы; `this` — текущее значение. После списка значений — `;`.
 
 ### Задание
 
@@ -81,30 +180,101 @@ public enum TaskStatus {
 
 ### Теория
 
-У каждого значения enum могут быть свои данные. Они передаются в конструктор прямо в списке значений:
+#### Данные у каждого значения
+
+Часто у каждого значения enum есть свои параметры: у тарифа — цена и лимиты, у HTTP-статуса — числовой код. Их можно разбросать по коду в виде `if (plan == PRO) limit = 10`, но тогда при новом тарифе придётся искать и править все такие места.
+
+Лучше хранить данные **в самом enum**: объявить поля и конструктор, а значения передать в скобках прямо в списке:
 
 ```java
 public enum Plan {
-    FREE(1, 0),
-    PRO(10, 990);
+    FREE(1, 0),                              // вызов конструктора Plan(1, 0)
+    PRO(10, 990),
+    TEAM(50, 4990);                          // ; — обязательно
 
     private final int maxProjects;
     private final int priceRub;
 
-    Plan(int maxProjects, int priceRub) {     // конструктор enum всегда приватный
+    Plan(int maxProjects, int priceRub) {    // конструктор enum
         this.maxProjects = maxProjects;
         this.priceRub = priceRub;
     }
 
-    public int maxProjects() { return maxProjects; }
+    public int maxProjects() {
+        return maxProjects;
+    }
+
+    public int priceRub() {
+        return priceRub;
+    }
+
+    public boolean allows(int projects) {
+        return projects <= maxProjects;
+    }
 }
 
-Plan.PRO.maxProjects()     // 10
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(Plan.PRO.maxProjects());
+        System.out.println(Plan.FREE.allows(3));
+        System.out.println(Plan.TEAM.priceRub());
+    }
+}
 ```
 
-Так вместо разбросанных по коду `if (plan == PRO) limit = 10` все параметры лежат в одном месте.
+Вывод:
 
-Напоминание про числа: деление целых отбрасывает дробную часть (`799 / 100` равно `7`). При вычислении процентов сначала умножай, потом дели, иначе точность потеряется раньше времени.
+```
+10
+false
+4990
+```
+
+Особенности конструктора enum:
+
+- он всегда приватный: `new Plan(...)` снаружи не напишешь, все значения перечислены в списке;
+- модификатор `private` можно не писать — он подразумевается.
+
+Теперь новый тариф — это одна строка в списке, а все параметры видны в одном месте.
+
+#### Целочисленная арифметика и проценты
+
+Задачи с процентами на целых числах — источник незаметных ошибок. Главное правило: **деление целых отбрасывает дробную часть** (округляет к нулю).
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        long price = 999;
+        int percent = 20;
+
+        System.out.println(7 / 2);
+        System.out.println(price * percent / 100);          // сначала умножение
+        System.out.println(price / 100 * percent);          // сначала деление — неверно
+        System.out.println(price * (100 - percent) / 100);
+    }
+}
+```
+
+Вывод:
+
+```
+3
+199
+180
+799
+```
+
+Строки 2 и 3 различаются только порядком действий, а результат — на 19 копеек. `999 / 100` даёт `9`, и 99 копеек пропадают ещё до умножения. Правило: **сначала умножай, потом дели**.
+
+Для положительных чисел отбрасывание дробной части — то же, что округление вниз: `799.2` → `799`.
+
+Ещё одна ловушка: если все операнды — `int`, результат тоже `int`, и большое произведение может переполниться. Когда в выражении есть `long` (как `price` выше), всё считается в `long`.
+
+#### Коротко
+
+- У значений enum могут быть поля: значения передаются в скобках в списке, принимает их конструктор enum.
+- Конструктор enum приватный; новые значения — только в списке.
+- Деление целых отбрасывает дробную часть. Проценты: сначала умножение, потом деление.
 
 ### Задание
 
@@ -134,27 +304,88 @@ Plan.PRO.maxProjects()     // 10
 
 ### Теория
 
-Из HTTP-запроса или из БД значение enum приходит строкой. У каждого enum есть встроенные статические методы:
+#### Встроенные методы enum
+
+У каждого enum автоматически есть несколько методов:
 
 ```java
-Plan.valueOf("PRO")        // Plan.PRO
-Plan.valueOf("pro")        // IllegalArgumentException: имя должно совпасть точно
-Plan.valueOf("GOLD")       // IllegalArgumentException: такого значения нет
-Plan.values()              // массив всех значений: [FREE, PRO]
-plan.name()                // "PRO" — имя значения строкой
-```
-
-`valueOf` строг к регистру и пробелам, а его сообщение об ошибке непонятно пользователю API (`No enum constant com.example.Plan.GOLD`). Поэтому для разбора внешних данных обычно пишут свой метод, который прощает мелочи и бросает исключение с понятным текстом.
-
-Перехватить исключение и бросить своё можно так (подробно — в уроке 5):
-
-```java
-try {
-    return riskyCall();
-} catch (IllegalArgumentException e) {
-    throw new IllegalArgumentException("Понятное сообщение", e);
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(Plan.PRO.name());
+        System.out.println(Plan.valueOf("TEAM"));
+        System.out.println(Plan.values().length);
+        for (Plan p : Plan.values()) {
+            System.out.print(p + " ");
+        }
+        System.out.println();
+        System.out.println(Plan.PRO.ordinal());
+        System.out.println(Plan.valueOf("pro"));
+    }
 }
 ```
+
+Вывод:
+
+```
+PRO
+TEAM
+3
+FREE PRO TEAM 
+1
+Exception in thread "main" java.lang.IllegalArgumentException: No enum constant Plan.pro
+```
+
+| Метод | Что делает |
+|---|---|
+| `value.name()` | имя значения строкой: `"PRO"` |
+| `Plan.valueOf("PRO")` | значение по имени; имя должно совпасть **точно**, иначе `IllegalArgumentException` |
+| `Plan.values()` | массив всех значений в порядке объявления |
+| `value.ordinal()` | порядковый номер с нуля |
+
+`ordinal()` почти никогда не используют: если вставить новое значение в середину списка, номера всех следующих сдвинутся. Особенно опасно хранить его в базе данных — сохраняй `name()`.
+
+`valueOf` с `null` бросает `NullPointerException`.
+
+#### Разбор внешних данных
+
+Значения enum приходят из внешнего мира строкой: из JSON, из параметра URL, из файла. А там пишут как угодно: `"pro"`, `" Pro "`, `"PRO"`. `valueOf` строг к регистру и пробелам, а его сообщение (`No enum constant com.example.Plan.pro`) раскрывает внутреннее устройство и непонятно пользователю API.
+
+Поэтому для разбора внешних данных пишут свой статический метод-фабрику: он приводит строку к нужному виду, а при ошибке бросает исключение с понятным текстом.
+
+Пригодятся методы строк: `strip()` убирает пробелы по краям, `toUpperCase()` переводит в верхний регистр.
+
+#### Перехват исключения и своё сообщение
+
+Если вызванный метод бросает исключение с неудачным сообщением, его можно **перехватить** и бросить своё. Для этого есть `try/catch`:
+
+```java
+public static int parseAge(String text) {
+    try {
+        return Integer.parseInt(text);                     // может бросить NumberFormatException
+    } catch (NumberFormatException e) {                    // если бросил — попадаем сюда
+        throw new IllegalArgumentException("Age must be a number: " + text, e);
+    }
+}
+
+parseAge("42")      // 42
+parseAge("abc")     // IllegalArgumentException: Age must be a number: abc
+```
+
+Как это работает:
+
+- выполняется блок `try`;
+- если в нём возникло исключение указанного в `catch` типа, выполнение переходит в блок `catch`, переменная `e` — пойманное исключение;
+- если исключения не было, `catch` пропускается.
+
+Второй аргумент конструктора (`e`) — **причина**: исходное исключение сохраняется внутри нового и видно в логах. Подробно об этом — в уроке 5.
+
+#### Коротко
+
+- `name()`, `valueOf(String)`, `values()` есть у каждого enum.
+- `valueOf` требует точного совпадения имени и бросает `IllegalArgumentException` с техническим сообщением.
+- Для внешних данных пиши свой метод: нормализуй строку и бросай исключение с понятным текстом.
+- `try { ... } catch (Тип e) { ... }` перехватывает исключение; при перебрасывании передавай исходное вторым аргументом.
+- Храни в БД `name()`, а не `ordinal()`.
 
 ### Задание
 
@@ -185,7 +416,9 @@ try {
 
 ### Теория
 
-Enum хорош, пока у вариантов нет своих данных. Если данные у вариантов разные, в TS пишут discriminated union:
+#### Варианты с разными данными
+
+Enum хорош, пока у всех вариантов одинаковый набор данных. Но бывает, что данные у вариантов **разные**: у круга — радиус, у прямоугольника — ширина и высота. В TS для этого есть discriminated union:
 
 ```ts
 type Shape =
@@ -193,38 +426,95 @@ type Shape =
   | { kind: "rect"; width: number; height: number };
 ```
 
-В Java это `sealed`-интерфейс и records:
+В Java то же самое описывают **sealed-интерфейсом** и records:
 
 ```java
-public sealed interface Shape permits Circle, Rect {}       // permits — закрытый список наследников
+public sealed interface Shape permits Circle, Rect {}
+
 public record Circle(double radius) implements Shape {}
 public record Rect(double width, double height) implements Shape {}
 ```
 
-Обрабатывают такие типы через `switch` с **паттернами**. Он определяет конкретный тип и сразу достаёт из record нужные поля:
+- `sealed` («запечатанный») — интерфейс, у которого **закрытый список** реализаций.
+- `permits Circle, Rect` — этот список. Никакой другой класс реализовать `Shape` не сможет — ошибка компиляции.
+- Записи-реализации могут лежать в том же файле, что и интерфейс; тогда `permits` можно не писать — компилятор возьмёт их из файла.
+
+Так компилятор знает **все** возможные виды `Shape` — как все значения enum. Это и даёт главный бонус ниже.
+
+#### `switch` с паттернами типов
+
+Чтобы обработать каждый вид по-своему, используют `switch` по объекту с **паттернами**:
 
 ```java
-String describe(Shape shape) {
+static double area(Shape shape) {
     return switch (shape) {
-        case Circle c -> "circle r=" + c.radius();                    // паттерн типа
-        case Rect(double w, double h) when w == h -> "square " + w;   // разбор на поля + условие
-        case Rect(double w, double h) -> "rect " + w + "x" + h;
+        case Circle c -> Math.PI * c.radius() * c.radius();
+        case Rect r -> r.width() * r.height();
     };
 }
 ```
 
-- `case Circle c` — если это `Circle`, он доступен в переменной `c`.
-- `case Rect(double w, double h)` — разбирает record на поля, как деструктуризация `const { width, height } = shape`.
-- `when` — дополнительное условие. Ветка с условием должна стоять **выше** общей ветки для того же типа.
-- `default` снова не нужен: список наследников закрыт, компилятор проверяет полноту.
+`case Circle c` читается так: «если `shape` — это `Circle`, назови его `c` и выполни ветку». Внутри ветки у `c` уже тип `Circle`, и доступны его методы.
 
-В уроке уже объявлены события выдачи, они лежат в [`shared/.../LoanEvent.java`](../shared/src/main/java/course/ch01/enums/LoanEvent.java):
+`default` не нужен по той же причине, что в enum: список видов закрыт, компилятор проверяет, что все учтены. Добавишь `Triangle` в `permits` — все такие `switch` перестанут компилироваться, пока не обработаешь треугольник.
+
+Переменную в паттерне можно и не использовать в ветке, если важен только сам факт типа.
+
+#### Разбор record на компоненты
+
+Паттерн может сразу разобрать record на компоненты — как деструктуризация `const { width, height } = shape` в JS:
 
 ```java
-record Borrowed(String bookId, LocalDate date)    // книгу выдали
-record Returned(String bookId, int overdueDays)   // книгу вернули (с просрочкой или без)
-record Lost(String bookId, long priceCents)       // книгу потеряли
+case Rect(double w, double h) -> w * h;
 ```
+
+Типы компонентов можно заменить на `var`: `case Rect(var w, var h) -> w * h;`.
+
+#### Дополнительное условие `when`
+
+К паттерну можно добавить условие через `when`. Ветка сработает, только если и тип подошёл, и условие истинно:
+
+```java
+static String describe(Shape shape) {
+    return switch (shape) {
+        case Circle c when c.radius() == 0 -> "point";
+        case Circle c -> "circle r=" + c.radius();
+        case Rect(double w, double h) when w == h -> "square " + w;
+        case Rect(double w, double h) -> "rect " + w + "x" + h;
+    };
+}
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(describe(new Circle(0)));
+        System.out.println(describe(new Circle(2)));
+        System.out.println(describe(new Rect(3, 3)));
+        System.out.println(describe(new Rect(2, 5)));
+    }
+}
+```
+
+Вывод:
+
+```
+point
+circle r=2.0
+square 3.0
+rect 2.0x5.0
+```
+
+Ветки проверяются **сверху вниз**, срабатывает первая подходящая. Поэтому ветка с `when` должна стоять **выше** общей ветки того же типа. Если поставить `case Circle c` выше `case Circle c when ...`, компилятор скажет, что вторая ветка недостижима (`this case label is dominated by a preceding case label`).
+
+#### Склейка строк с датой
+
+При склейке объекта со строкой вызывается его `toString`. У `LocalDate` он даёт формат ISO: `"Issued on " + LocalDate.of(2026, 1, 5)` → `"Issued on 2026-01-05"`.
+
+#### Коротко
+
+- Варианты с разными данными: `sealed interface ... permits A, B` + records.
+- `switch (obj) { case A a -> ...; case B b -> ...; }` — выбор по типу; `default` не нужен.
+- `case Rect(double w, double h)` разбирает record на компоненты.
+- `when` добавляет условие; такая ветка стоит выше общей ветки того же типа.
 
 ### Задание
 
@@ -258,14 +548,66 @@ record Lost(String bookId, long priceCents)       // книгу потеряли
 
 ### Теория
 
-Новой теории нет: это закрепление `switch` с паттернами. Обрати внимание на две константы в начале `LoanEvents.java`:
+#### Закрепление: вычисление по виду объекта
+
+Новых конструкций в этом шаге нет. Это закрепление шага 4: тот же `switch` с паттернами, только ветки возвращают не строку, а число.
+
+Пример — стоимость доставки зависит от вида посылки, и у каждого вида свои данные:
 
 ```java
-public static final long DAILY_FEE_CENTS = 10;    // штраф за день просрочки
-public static final long LOST_FEE_CENTS = 500;    // сбор за утерю
+public sealed interface Parcel permits Letter, Box, Pallet {}
+public record Letter(String to) implements Parcel {}
+public record Box(String to, int weightKg) implements Parcel {}
+public record Pallet(String to, int boxes) implements Parcel {}
+
+public class Delivery {
+    public static final long LETTER_PRICE = 50;
+    public static final long PRICE_PER_KG = 30;
+    public static final long PALLET_SURCHARGE = 1000;
+
+    public static long price(Parcel parcel) {
+        return switch (parcel) {
+            case Letter l -> LETTER_PRICE;
+            case Box b -> b.weightKg() * PRICE_PER_KG;
+            case Pallet p -> p.boxes() * 10 * PRICE_PER_KG + PALLET_SURCHARGE;
+        };
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(Delivery.price(new Letter("Ann")));
+        System.out.println(Delivery.price(new Box("Bob", 4)));
+        System.out.println(Delivery.price(new Pallet("Shop", 2)));
+    }
+}
 ```
 
-`static final` поле с именем ЗАГЛАВНЫМИ_БУКВАМИ — так в Java объявляют константы. Используй их вместо чисел в коде: если тариф изменится, править придётся одно место.
+Вывод:
+
+```
+50
+120
+1600
+```
+
+Ветка может вообще не использовать данные объекта (`Letter l` → константа).
+
+#### Константы
+
+Обрати внимание на поля `public static final` с именами ЗАГЛАВНЫМИ_БУКВАМИ. Так в Java объявляют **константы**:
+
+- `static` — одна на весь класс;
+- `final` — не меняется;
+- имя в UPPER_SNAKE_CASE — соглашение, по которому константу видно сразу.
+
+Пиши в формулах имена констант, а не числа. `b.weightKg() * PRICE_PER_KG` читается сам, а `b.weightKg() * 30` заставляет гадать, что такое 30. И если тариф изменится, править придётся одно место. Числа без объяснения в коде называют «магическими».
+
+#### Коротко
+
+- `switch` с паттернами может возвращать любой тип, в том числе число.
+- Ветке не обязательно использовать данные объекта.
+- Константы — `static final` с именем ЗАГЛАВНЫМИ; в формулах — имена, а не «магические числа».
 
 ### Задание
 
@@ -298,14 +640,72 @@ public static final long LOST_FEE_CENTS = 500;    // сбор за утерю
 
 ### Теория
 
-Иногда нужно не разобрать объект на поля, а просто узнать его тип. Для этого есть `instanceof`:
+#### `instanceof`: просто проверить тип
+
+`switch` нужен, когда для каждого вида своё действие. Если же вопрос один — «это объект такого-то типа?» — достаточно оператора `instanceof`:
 
 ```java
-if (shape instanceof Circle) { ... }             // только проверка типа
-if (shape instanceof Circle c) { c.radius(); }   // проверка и переменная нужного типа
+Shape shape = new Circle(2);
+
+shape instanceof Circle          // true
+shape instanceof Rect            // false
+null instanceof Circle           // false — для null всегда false
 ```
 
-Данные из внешних систем бывают противоречивыми. Если метод обнаружил, что данные нарушают правила предметной области (а не просто неверный аргумент), обычно бросают `IllegalStateException`.
+Как и в `switch`, можно сразу завести переменную нужного типа (**pattern matching для instanceof**):
+
+```java
+if (shape instanceof Circle c) {
+    System.out.println(c.radius());      // c уже типа Circle
+}
+```
+
+И даже разобрать record: `if (shape instanceof Rect(double w, double h) && w == h) { ... }`.
+
+#### Обход списка с состоянием
+
+Иногда при обходе списка нужно помнить что-то о **предыдущих** элементах: «был ли уже такой-то элемент?». Для этого заводят переменную-флаг **до** цикла и меняют её внутри:
+
+```java
+public static int countAfterFirstStop(List<String> commands) {
+    boolean stopped = false;
+    int after = 0;
+    for (String command : commands) {
+        if (stopped) {
+            after++;
+        }
+        if (command.equals("STOP")) {
+            stopped = true;
+        }
+    }
+    return after;
+}
+
+countAfterFirstStop(List.of("GO", "STOP", "GO", "GO"))     // 2
+countAfterFirstStop(List.of("GO", "GO"))                   // 0
+```
+
+Порядок проверок внутри цикла имеет значение: здесь сначала проверяем флаг, потом обновляем его — поэтому сама команда `STOP` не считается.
+
+#### Когда данные нарушают правила
+
+Данные приходят из других систем, из базы, из старых версий программы — и бывают противоречивыми: посылка «доставлена» раньше, чем «отправлена»; заказ «оплачен» дважды. Это не плохой аргумент в обычном смысле — это нарушение **правил предметной области** (инвариантов).
+
+Для таких случаев обычно бросают `IllegalStateException` с описанием, что именно не так:
+
+```java
+if (delivered && shipped == null) {
+    throw new IllegalStateException("Parcel delivered before it was shipped");
+}
+```
+
+Важно обнаружить противоречие и **остановиться**, а не посчитать «что получится»: неверная сумма, тихо записанная в отчёт, хуже честной ошибки.
+
+#### Коротко
+
+- `x instanceof Type` — проверка типа; `x instanceof Type t` — проверка и переменная.
+- Чтобы помнить о прошлых элементах при обходе, заведи флаг до цикла.
+- Противоречивые данные, нарушающие правила предметной области, — `IllegalStateException`.
 
 ### Задание
 
