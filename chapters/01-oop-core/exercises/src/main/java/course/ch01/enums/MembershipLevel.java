@@ -4,9 +4,7 @@ package course.ch01.enums;
  * Урок 4. Уровень членства: enum с полями и методами.
  */
 public enum MembershipLevel {
-    BASIC(3, 0),
-    STUDENT(5, 50),
-    PREMIUM(10, 20);
+    BASIC(3, 0), STUDENT(5, 50), PREMIUM(10, 20);
 
     private final int maxBooks;
     private final int discountPercent;
@@ -29,14 +27,22 @@ public enum MembershipLevel {
     // ════════════════════════════════════════════════════════════════
     public long applyDiscount(long priceCents) {
         // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 2 ещё не сделан");
+        return this.discountPercent > 0 ? priceCents * (100 - discountPercent) / 100 : priceCents;
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 3. fromCode — уровень членства по строковому коду из запроса.
     // ════════════════════════════════════════════════════════════════
     public static MembershipLevel fromCode(String code) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 3 ещё не сделан");
+        if (code == null) {
+            throw new IllegalArgumentException("err");
+        }
+
+        try {
+            return MembershipLevel.valueOf(code.strip().toUpperCase());
+
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Unknown membership level: " + code);
+        }
     }
 }

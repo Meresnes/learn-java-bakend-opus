@@ -20,15 +20,18 @@ public enum LoanStatus {
     // ШАГ 1. isFinal — финальный ли это статус.
     // ════════════════════════════════════════════════════════════════
     public boolean isFinal() {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 1 ещё не сделан");
+        return this == RETURNED || this == LOST;
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 1. canTransitionTo — разрешён ли переход в другой статус.
     // ════════════════════════════════════════════════════════════════
     public boolean canTransitionTo(LoanStatus next) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 1 ещё не сделан");
+       return switch (this) {
+           case ACTIVE -> next == OVERDUE || next == RETURNED || next == LOST;
+           case OVERDUE -> next == RETURNED || next == LOST;
+           case RETURNED -> false;
+           case LOST -> false;
+       };
     }
 }
