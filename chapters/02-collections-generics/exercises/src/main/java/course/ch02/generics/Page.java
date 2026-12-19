@@ -17,24 +17,26 @@ public record Page<T>(List<T> content, int page, int size, long totalElements) {
     // ШАГ 1. Page — проверка параметров страницы и защитная копия.
     // ════════════════════════════════════════════════════════════════
     public Page {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 1 ещё не сделан");
+
+        if (page < 0 || size <= 0 || totalElements < 0) {
+            throw new IllegalArgumentException("Invalid page: page=" + page + ", size=" + size + ", total=" + totalElements);
+        }
+
+        content = List.copyOf(content);
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 1. totalPages — сколько всего страниц.
     // ════════════════════════════════════════════════════════════════
     public int totalPages() {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 1 ещё не сделан");
+        return (int) ((totalElements + size - 1) / size);
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 1. hasNext — есть ли следующая страница.
     // ════════════════════════════════════════════════════════════════
     public boolean hasNext() {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 1 ещё не сделан");
+        return page + 1 < totalPages();
     }
 
     // ════════════════════════════════════════════════════════════════

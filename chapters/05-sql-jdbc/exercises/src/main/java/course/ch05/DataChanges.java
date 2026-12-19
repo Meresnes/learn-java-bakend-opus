@@ -17,7 +17,8 @@ public class DataChanges {
     // ════════════════════════════════════════════════════════════════
     public static String addMember() {
         return """
-                -- твоя команда здесь
+                INSERT INTO members (name, email, city)
+                VALUES ('Eve', 'eve@mail.com', 'Sochi')
                 """;
     }
 
@@ -26,7 +27,9 @@ public class DataChanges {
     // ════════════════════════════════════════════════════════════════
     public static String raiseProgrammingPrices() {
         return """
-                -- твоя команда здесь
+                UPDATE books 
+                SET price_cents = price_cents + price_cents * 10 / 100
+                WHERE genre = 'PROGRAMMING'
                 """;
     }
 
@@ -35,7 +38,9 @@ public class DataChanges {
     // ════════════════════════════════════════════════════════════════
     public static String returnBooksOfBob() {
         return """
-                -- твоя команда здесь
+                UPDATE loans
+                SET returned_on = DATE '2026-03-01'
+                WHERE member_id = 2 AND returned_on IS NULL
                 """;
     }
 
@@ -44,7 +49,8 @@ public class DataChanges {
     // ════════════════════════════════════════════════════════════════
     public static String deleteOldLoans() {
         return """
-                -- твоя команда здесь
+                DELETE FROM loans 
+                WHERE returned_on IS NOT NULL AND returned_on < DATE '2026-02-01'
                 """;
     }
 
@@ -53,7 +59,14 @@ public class DataChanges {
     // ════════════════════════════════════════════════════════════════
     public static String createReviewsTable() {
         return """
-                -- твоя команда здесь
+                CREATE TABLE reviews (
+                    id        BIGSERIAL PRIMARY KEY,
+                    book_id   BIGINT NOT NULL REFERENCES books (id),
+                    member_id BIGINT NOT NULL REFERENCES members (id), 
+                    rating    INT NOT NULL CHECK (0 < rating AND rating < 6), 
+                    comment   TEXT,
+                    UNIQUE (book_id, member_id)
+                )
                 """;
     }
 

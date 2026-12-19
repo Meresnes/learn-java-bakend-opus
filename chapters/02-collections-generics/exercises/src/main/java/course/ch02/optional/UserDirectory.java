@@ -24,24 +24,35 @@ public class UserDirectory {
     // ШАГ 1. findById — поиск пользователя по id.
     // ════════════════════════════════════════════════════════════════
     public Optional<User> findById(long id) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 1 ещё не сделан");
+       return Optional.ofNullable(byId.get(id));
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 2. findByEmail — поиск пользователя по e-mail.
     // ════════════════════════════════════════════════════════════════
     public Optional<User> findByEmail(String email) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 2 ещё не сделан");
+        if (email == null) {
+            return Optional.empty();
+        }
+
+        for (User u : byId.values()) {
+            if (u.email().equalsIgnoreCase(email.strip())) {
+                return Optional.of(u);
+            }
+        }
+
+        return Optional.empty();
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 3. displayNameOf — имя пользователя для показа в интерфейсе.
     // ════════════════════════════════════════════════════════════════
     public String displayNameOf(long id) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 3 ещё не сделан");
+       return findById(id).map(u ->
+               Optional.ofNullable(u.displayName())
+                       .filter(name -> !name.isBlank())
+                       .orElse(u.email())
+       ).orElse("unknown");
     }
 
     // ════════════════════════════════════════════════════════════════

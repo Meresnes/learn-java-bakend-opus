@@ -1,9 +1,6 @@
 package course.ch02.utils;
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 /**
  * Урок 5. Утилиты JDK: Objects, Arrays, Collections, String.
@@ -48,7 +45,18 @@ public class UtilityTasks {
     // ════════════════════════════════════════════════════════════════
     public static Optional<String> mostFrequent(Collection<String> items) {
         // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 5 ещё не сделан");
+        Optional<String> res = Optional.empty();
+        Integer maxRes = 0;
+
+
+        for (String i : new TreeSet<>(items)) {
+            Integer currLettersCount = Collections.frequency(items, i);
+            if (currLettersCount > maxRes) {
+                maxRes = currLettersCount;
+                res = Optional.of(i);
+            }
+        }
+        return res;
     }
 
     // ════════════════════════════════════════════════════════════════

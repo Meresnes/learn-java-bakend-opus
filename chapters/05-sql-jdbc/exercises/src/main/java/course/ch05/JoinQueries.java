@@ -15,7 +15,9 @@ public class JoinQueries {
     // ════════════════════════════════════════════════════════════════
     public static String booksWithAuthors() {
         return """
-                -- твой запрос здесь
+                SELECT b.title, a.name FROM books b
+                JOIN authors a ON a.id = b.author_id
+                ORDER BY b.title
                 """;
     }
 
@@ -24,7 +26,11 @@ public class JoinQueries {
     // ════════════════════════════════════════════════════════════════
     public static String authorsWithBookCount() {
         return """
-                -- твой запрос здесь
+                SELECT a.name, COUNT(b.author_id)
+                     FROM authors a
+                     LEFT JOIN books b ON b.author_id = a.id
+                     GROUP BY a.name
+                     ORDER BY count DESC, a.name
                 """;
     }
 
@@ -33,7 +39,12 @@ public class JoinQueries {
     // ════════════════════════════════════════════════════════════════
     public static String activeLoans() {
         return """
-                -- твой запрос здесь
+                SELECT m.name, b.title, l.borrowed_on
+                     FROM loans l
+                	 LEFT JOIN members m ON l.member_id = m.id
+                     LEFT JOIN books b ON l.book_id = b.id
+                	 WHERE l.returned_on IS NULL
+                	 ORDER BY l.borrowed_on
                 """;
     }
 
@@ -42,7 +53,10 @@ public class JoinQueries {
     // ════════════════════════════════════════════════════════════════
     public static String genreStats() {
         return """
-                -- твой запрос здесь
+                SELECT b.genre, COUNT(*), MIN(b.price_cents), MAX(b.price_cents)
+                FROM ch05.books b
+                GROUP BY b.genre
+                ORDER BY b.genre
                 """;
     }
 
@@ -51,7 +65,12 @@ public class JoinQueries {
     // ════════════════════════════════════════════════════════════════
     public static String popularBooks() {
         return """
-                -- твой запрос здесь
+                SELECT b.title, COUNT(*)
+                 FROM ch05.loans l
+                 JOIN ch05.books b ON b.id = l.book_id
+                 GROUP BY l.book_id, b.title
+                 HAVING COUNT(*) > 1
+                ORDER BY count DESC , b.title
                 """;
     }
 
@@ -60,7 +79,9 @@ public class JoinQueries {
     // ════════════════════════════════════════════════════════════════
     public static String neverBorrowed() {
         return """
-                -- твой запрос здесь
+                SELECT b.title FROM ch05.books b
+                                                                                                              WHERE NOT EXISTS (SELECT 1 FROM ch05.loans l WHERE l.book_id = b.id)
+                                                                                              			   ORDER BY b.title
                 """;
     }
 }

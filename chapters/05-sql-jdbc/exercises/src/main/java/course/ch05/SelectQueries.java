@@ -16,7 +16,7 @@ public class SelectQueries {
     // ════════════════════════════════════════════════════════════════
     public static String allBookTitles() {
         return """
-                -- твой запрос здесь
+                SELECT title FROM books ORDER BY title;
                 """;
     }
 
@@ -25,7 +25,7 @@ public class SelectQueries {
     // ════════════════════════════════════════════════════════════════
     public static String cheapBooks() {
         return """
-                -- твой запрос здесь
+                SELECT title, price_cents FROM books WHERE price_cents < '3000' ORDER BY price_cents, title;
                 """;
     }
 
@@ -34,7 +34,7 @@ public class SelectQueries {
     // ════════════════════════════════════════════════════════════════
     public static String recentProgrammingBooks() {
         return """
-                -- твой запрос здесь
+                SELECT title, year FROM books WHERE year > '2010' AND genre = 'PROGRAMMING' ORDER BY year ASC
                 """;
     }
 
@@ -43,7 +43,7 @@ public class SelectQueries {
     // ════════════════════════════════════════════════════════════════
     public static String booksAboutDune() {
         return """
-                -- твой запрос здесь
+                SELECT title FROM books WHERE LOWER(title) LIKE '%dune%' ORDER BY title; 
                 """;
     }
 
@@ -52,7 +52,7 @@ public class SelectQueries {
     // ════════════════════════════════════════════════════════════════
     public static String membersWithoutCity() {
         return """
-                -- твой запрос здесь
+                SELECT name FROM members WHERE city IS NULL ORDER BY name
                 """;
     }
 
@@ -61,7 +61,7 @@ public class SelectQueries {
     // ════════════════════════════════════════════════════════════════
     public static String threeMostExpensive() {
         return """
-                -- твой запрос здесь
+                SELECT title, price_cents FROM books ORDER BY price_cents DESC LIMIT 3
                 """;
     }
 }

@@ -3,6 +3,7 @@ package course.ch02.generics;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 /**
  * Урок 1. Обобщённые методы, ограничения и wildcards.
@@ -15,31 +16,54 @@ public class GenericUtils {
     // ════════════════════════════════════════════════════════════════
     public static <T> T firstOrDefault(List<T> list, T defaultValue) {
         // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 3 ещё не сделан");
+        return list.isEmpty() ? defaultValue : list.get(0) ;
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 4. max — наибольший элемент коллекции.
     // ════════════════════════════════════════════════════════════════
     public static <T extends Comparable<T>> T max(Collection<T> items) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 4 ещё не сделан");
+        if (items.isEmpty()) {
+            throw new NoSuchElementException("Collection is empty");
+        }
+
+        T res = null;
+
+        for (T i : items) {
+            if (res == null || (i.compareTo(res) > 0)) {
+                res = i;
+            }
+        }
+
+        return res;
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 5. sum — сумма любых чисел.
     // ════════════════════════════════════════════════════════════════
     public static double sum(Collection<? extends Number> numbers) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 5 ещё не сделан");
+        if (numbers == null) {
+            throw new IllegalArgumentException("e");
+        }
+
+        Number res = 0;
+
+        for (Number i : numbers) {
+            res = res.doubleValue() + i.doubleValue();
+        }
+
+        return res.doubleValue();
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 5. fillWithRange — добавить в список числа диапазона.
     // ════════════════════════════════════════════════════════════════
     public static void fillWithRange(List<? super Integer> target, int from, int toExclusive) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 5 ещё не сделан");
+        if (target == null) {
+            throw new IllegalArgumentException("e");
+        }
+
+//        target.a
     }
 
     // ════════════════════════════════════════════════════════════════

@@ -17,16 +17,16 @@ public class Lambdas {
     // ШАГ 1. longerThan — условие «строка длиннее n символов».
     // ════════════════════════════════════════════════════════════════
     public static Predicate<String> longerThan(int n) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 1 ещё не сделан");
+       return data -> data.length() > n;
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 2. normalizer — функция, приводящая строку к единому виду.
     // ════════════════════════════════════════════════════════════════
     public static Function<String, String> normalizer() {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 2 ещё не сделан");
+        Function<String,String> stripper = String::strip;
+
+        return stripper.andThen(String::toLowerCase);
     }
 
     // ════════════════════════════════════════════════════════════════

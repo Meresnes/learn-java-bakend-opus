@@ -3,6 +3,8 @@ package course.ch03;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 /**
  * УРОК 4. Collectors: группировка и сборка результата.
@@ -16,48 +18,67 @@ public class Collecting {
     // ШАГ 1. catalogLine — каталог одной строкой.
     // ════════════════════════════════════════════════════════════════
     public static String catalogLine(List<Book> books) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 1 ещё не сделан");
+        if(books.isEmpty()) {
+            return "";
+        }
+
+        return books.stream()
+                .map(b -> b.title() + " " + "(" + b.year() + ")")
+                .collect(Collectors.joining("; "));
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 2. titlesByGenre — названия книг по жанрам.
     // ════════════════════════════════════════════════════════════════
     public static Map<Genre, List<String>> titlesByGenre(List<Book> books) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 2 ещё не сделан");
+        return books.stream()
+                .collect(Collectors.groupingBy(
+                        Book::genre,
+                        Collectors.mapping(Book::title, Collectors.toList())
+                ));
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 3. countByAuthor — сколько книг у каждого автора.
     // ════════════════════════════════════════════════════════════════
     public static Map<String, Long> countByAuthor(List<Book> books) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 3 ещё не сделан");
+        return books.stream()
+                .collect(Collectors.groupingBy(Book::author, Collectors.counting()));
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 4. cheapestPriceByAuthor — цена самой дешёвой книги автора.
     // ════════════════════════════════════════════════════════════════
     public static Map<String, Long> cheapestPriceByAuthor(List<Book> books) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 4 ещё не сделан");
+        return books.stream()
+                .collect(Collectors.toMap(
+                        Book::author,
+                        Book::priceCents,
+                        Math::min
+                ));
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 5. splitByPrice — названия дорогих и дешёвых книг.
     // ════════════════════════════════════════════════════════════════
     public static Map<Boolean, List<String>> splitByPrice(List<Book> books, long thresholdCents) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 5 ещё не сделан");
+        return books.stream()
+                .collect(Collectors.partitioningBy(
+                        b -> b.priceCents() >= thresholdCents,
+                        Collectors.mapping(Book::title, Collectors.toList())
+                ));
     }
 
     // ════════════════════════════════════════════════════════════════
     // ШАГ 6. averageRatingByGenre — средний рейтинг по жанрам.
     // ════════════════════════════════════════════════════════════════
     public static Map<Genre, Double> averageRatingByGenre(List<Book> books) {
-        // твой код здесь ↓
-        throw new UnsupportedOperationException("ШАГ 6 ещё не сделан");
+        return books.stream()
+                .collect(Collectors.groupingBy(
+                        Book::genre,
+                        TreeMap::new,
+                        Collectors.averagingDouble(Book::rating)
+                ));
     }
 
     // ════════════════════════════════════════════════════════════════
