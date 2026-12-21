@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+    <entry key="schema">
+        CREATE TABLE IF NOT EXISTS product (
+            code text PRIMARY KEY,
+            name text NOT NULL,
+            stock integer NOT NULL CHECK (stock &gt;= 0)
+        )
+    </entry>
+    <entry key="byCodes">
+        SELECT code, name, stock FROM product
+        WHERE code IN (:codes) ORDER BY code
+    </entry>
+    <entry key="insert">
+        INSERT INTO product (code, name, stock) VALUES (?, ?, ?)
+    </entry>
+</properties>

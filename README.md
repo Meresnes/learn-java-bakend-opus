@@ -5,7 +5,7 @@
 
 **Стек:** Java 21 · Gradle (Kotlin DSL) · Spring Boot 3 · Spring Data JPA / Hibernate · PostgreSQL · Flyway · Jackson (JSON + XML) · JUnit 5 / AssertJ / Mockito / Testcontainers · Spring Security + JWT · Docker · React + TypeScript
 
-**Темп:** ~10 часов в неделю, 10–12 недель. Прогресс отмечай в [PROGRESS.md](PROGRESS.md).
+**Темп основной части** — ~10 часов в неделю, 10–12 недель. После Library Hub можно переходить ко второй части в своём темпе. Прогресс отмечай в [PROGRESS.md](PROGRESS.md).
 
 ## Быстрый старт
 
@@ -79,6 +79,26 @@ chapters/NN-name/
 | 12 | [Docker и эксплуатация](chapters/12-docker-ops/README.md) | 11 |
 | 13 | [Интеграция с React](chapters/13-react-integration/README.md) | 12 |
 | 🏁 | [Итоговый проект «Library Hub»](projects/04-library-hub/README.md) | 12+ |
+
+## Часть 2. Работа с Java-бэкендом Unidata
+
+Продолжай на JDK 21. Новые модули проверяют совместимость с Java 11 через `--release 11`. В главах 15 и 16 используется Spring Framework 5.3.39 без Boot. Для главы 16 запусти Docker Desktop. Testcontainers создаст временную базу PostgreSQL 16.
+
+| № | Глава | Время |
+|---|---|---|
+| 14 | [Advanced Java — Reflection, аннотации и файлы](chapters/14-advanced-java/README.md) | 5–7 ч |
+| 15 | [Spring Framework — контексты, AOP и события](chapters/15-advanced-spring/README.md) | 5–7 ч |
+| 16 | [Spring JDBC и продвинутый PostgreSQL](chapters/16-spring-jdbc-postgres/README.md) | 8–10 ч |
+| 17 | [JAX-RS, Apache CXF и Tomcat](chapters/17-jaxrs-cxf/README.md) | 3–5 ч |
+| 18 | [JAXB, XJC и XSD](chapters/18-jaxb-xsd/README.md) | 3–5 ч |
+| 19 | [Архитектура модулей и Pipeline](chapters/19-enterprise-architecture/README.md) | 4–6 ч |
+| 20 | [OpenSearch и PostgreSQL](chapters/20-opensearch/README.md) | 3–5 ч |
+| 21 | [Spring Batch и перезапуск](chapters/21-spring-batch/README.md) | 3–5 ч |
+| 22 | [Hazelcast, JMS и события](chapters/22-hazelcast-jms/README.md) | 3–5 ч |
+| 23 | [Практикум по отладке Unidata](chapters/23-unidata-debugging/README.md) | 3–5 ч |
+| 🏁 | [Итоговый проект «Mini MDM Platform»](projects/05-mini-mdm/README.md) | 6 этапов |
+
+В главах 20, 21 и в Mini MDM Platform для тестов нужен Docker Desktop. В главе 17 тесты сами поднимают встроенный Tomcat. В главе 23 Docker нужен для практики удалённой отладки. Проверки глав 17–23 и проекта работают без корпоративного Nexus и запущенной Unidata.
 
 Полное техзадание курса — в [COURSE_PROMPT.md](COURSE_PROMPT.md).
 

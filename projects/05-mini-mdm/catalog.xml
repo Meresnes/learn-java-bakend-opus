@@ -1,0 +1,4 @@
+<catalog xmlns="urn:course:catalog:1">
+    <product code="A"><name>Чай</name><stock>5</stock></product>
+    <product code="B"><name>Кофе</name><stock>2</stock></product>
+</catalog>

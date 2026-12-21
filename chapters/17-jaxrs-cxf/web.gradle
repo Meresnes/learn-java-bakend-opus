@@ -1,0 +1,5 @@
+// Скрипт на Groovy DSL вызывается из build.gradle.kts.
+apply plugin: 'war'
+war {
+    archiveFileName = 'catalog.war'
+}
